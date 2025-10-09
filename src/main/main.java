@@ -33,6 +33,7 @@ public class main {
             System.out.println("3. Update Product");
             System.out.println("4. Delete Product");
             System.out.println("5. Back");
+            System.out.println("------------------------");
             System.out.print("Enter choice: ");
             choice = sc.nextInt();
             sc.nextLine();
@@ -46,8 +47,8 @@ public class main {
                     System.out.print("Enter Price: ");
                     String pprice = sc.nextLine();
                     
-                    String sqlCust = "INSERT INTO tbl_product(p_name, p_category, p_price) VALUES (?, ?, ?, )";
-                    con.addProduct(sqlCust, pname, pcategory, pprice);
+                    String sqlProd = "INSERT INTO tbl_product(p_name, p_category, p_price) VALUES (?, ?, ? )";
+                    con.addProduct(sqlProd, pname, pcategory, pprice);
                     break;
 
                 case 2:
@@ -67,8 +68,8 @@ public class main {
                     String npr = sc.nextLine();
                     
 
-                    sqlCust = "UPDATE tbl_product SET p_name = ?, p_category = ?, p_price = ? WHERE p_id = ?";
-                    con.updateProduct(sqlCust, nme, ncat, npr);
+                    sqlProd = "UPDATE tbl_product SET p_name = ?, p_category = ?, p_price = ? WHERE p_id = ?";
+                    con.updateProduct(sqlProd , nme, ncat, npr,id);
                     break;
 
                 case 4:
@@ -97,6 +98,7 @@ public class main {
             System.out.println("1. Manage Product");
             System.out.println("2. View Users");
             System.out.println("3. Logout");
+            System.out.println("-------------------------");
             System.out.print("Enter choice: ");
             action = sc.nextInt();
 
@@ -120,13 +122,14 @@ public class main {
     }
 
     // ====== CASHIER DASHBOARD ======
-    public static void customerDashboard(Scanner sc, config con) {
+    public static void cashierDashboard(Scanner sc, config con) {
         int action;
         do {
             System.out.println("\n--- CASHIER DASHBOARD ---");
             System.out.println("1. Manage Product");
             System.out.println("2. Manage Sales");
             System.out.println("4. Logout");
+            System.out.println("---------------------------");
             System.out.print("Enter choice: ");
             action = sc.nextInt();
 
@@ -165,6 +168,8 @@ public class main {
             System.out.println("1. Login");
             System.out.println("2. Register");
             System.out.println("3. Exit");
+            System.out.println("=====================");
+            
             System.out.print("Enter choice: ");
             choice = sc.nextInt();
             sc.nextLine();
@@ -185,17 +190,44 @@ public class main {
                         java.util.Map<String, Object> user = result.get(0);
                         String stat = user.get("u_status").toString();
                         String type = user.get("u_type").toString();
-
                         if (stat.equalsIgnoreCase("Pending")) {
                             System.out.println("Account is Pending, Contact the Admin!");
+                            break;
                         } else {
                             System.out.println("LOGIN SUCCESS!");
 
-                            if (type.equalsIgnoreCase("Admin")) {
-                                adminDashboard(sc, con);
-                            } else if (type.equalsIgnoreCase("Customer")) {
-                                customerDashboard(sc, con);
+                            if(type.equals("Admin")){
+                            System.out.println("\n---WELCOME TO ADMIN DASHBOARD---");
+                            System.out.println("1. View Users");
+                            System.out.println("2. Approve Accounts");
+                            System.out.println("3. Manage Product");
+                            System.out.println("4. Logout");
+                            System.out.println("----------------------------------");
+                            System.out.print("Enter choice: ");
+                            int respo = sc.nextInt();
+                                        
+                            switch(respo){
+                                case 1:
+                                    viewUsers();
+                                    ;
+                                    
+                             break;
+                                    
+                                                    
+                                    
+                                case 2:
+                                viewUsers();
+                                    System.out.print("Enter ID to Approve: ");
+                                    int ids = sc.nextInt();
+                                    
+                                    String sql = "UPDATE tbl_users SET u_status = ? WHERE u_id = ?";
+                                    con.updateRecord(sql, "Approved", ids);
+                                        
+                            break;
                             }
+                            }else if(type.equals("Cashier")){
+                             System.out.println("WELCOME TO Cashier DASHBOARD");
+                            }   
                         }
                     }
                     break;
@@ -245,7 +277,9 @@ public class main {
                 default:
                     System.out.println("Invalid choice.");
             }
+            }
         }
     }
-}
+
+ 
 
